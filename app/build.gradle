@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ingsync.baliza'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.ingsync.baliza"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        // Solo URL base - config viene de API
+        buildConfigField "String", "API_BASE_URL", "\"http://192.168.100.229:5050\""
+        buildConfigField "int", "API_TIMEOUT_SECONDS", "5"
+        buildConfigField "int", "POLL_INTERVAL_MS", "500"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // HTTP
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
